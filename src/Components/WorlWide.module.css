@@ -1,0 +1,92 @@
+.worldwide {
+  width: 100%;
+  background: linear-gradient(to bottom, white 0%, white 57%, black 57%, black 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 80px;
+  padding: 40px 0;
+  position: relative;
+  z-index: 1;
+  height: auto; /* ✅ fix hündürlüyü ləğv et */
+  overflow: hidden; /* artıqlar çıxmasın */
+}
+
+.worldwideText {
+  text-align: center;
+  font-family: 'Roboto', sans-serif;
+  font-size: clamp(26px, 4vw, 42px); /* mobil - desktop arası font */
+  color: #161616;
+  margin: 0; /* flex gap məsafəni verir */
+}
+
+.worldwideTitle {
+  font-weight: 100;
+}
+
+.worldwideTitle2 {
+  color: #adadad;
+  font-weight: 100;
+}
+
+.video {
+  width: 100%;
+  max-width: 1240px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.videoWrapper {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+.worldwideText2 {
+  font-size: clamp(11px, 2vw, 14px); /* mobil-desktop avtomatik font */
+  color: #adadad;
+  font-weight: 300;
+  max-width: 90%;
+  text-align: center;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .worldwide {
+    gap: 50px;
+    padding: 20px 0;
+  }
+  .worldwideText {
+    font-size: 20px;
+    margin-top: 40px;
+  }
+  .worldwideText2 {
+    font-size: 12px;
+    margin-top: 40px;
+    padding: 0 15px;
+  }
+  .video {
+    width: 95%;
+  }
+}
+
+@media (max-width: 480px) {
+  .worldwide {
+    gap: 40px;
+    padding: 15px 0;
+  }
+  
+  .worldwideText {
+    font-size: 14px;
+    margin-top: 30px;
+  }
+  .worldwideText2 {
+    font-size: 11px;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    padding: 0 10px;
+  }
+  .video {
+    width: 100%;
+  }
+}

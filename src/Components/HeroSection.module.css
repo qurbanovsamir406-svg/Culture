@@ -1,0 +1,108 @@
+.hero::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 35%;
+  background: linear-gradient(to top, white, transparent);
+}
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-top: -80px;
+  z-index: 0;
+  height: calc(100vh + 1px);
+
+  /* Köçürülmüş background xassələri */
+  background-image: url('../assets/orkestr.png'); /* fayl yolu düzgün olmalıdır */
+  background-size: cover;
+  background-position: center;
+
+  /* Transform */
+  transform: scaleX(-1);
+}
+
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  color: #ffffff;
+  transform: scaleX(-1); /* şəkil tərsdirsə, yazı düz olsun deyə */
+  padding-left: 80px;
+}
+
+.title {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 100; /* ən nazik */
+  font-size: 5.8rem;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+.subtitle {
+  border-left: 2px solid #ffffff;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 100;
+  font-size: 1.2rem;
+  margin-top: 10px;
+  max-width: 800px;
+  padding-left: 20px;
+  opacity: 0;             /* əvvəl görünməsin */
+  transform: translateY(20px); /* az aşağıda başlasın */
+  animation: fadeInUp 1s ease forwards; /* animasiyanı işə sal */
+  animation-delay: 0.5s;  /* 0.5 saniyə gecikmə (istəyə görə dəyiş) */
+}
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .overlay {
+    padding-left: 40px;
+  }
+
+  .title {
+    font-size: 3.5rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+    max-width: 600px;
+    padding-left: 15px;
+  }
+}
+
+/* Mobil (480px-dən aşağı) */
+@media screen and (max-width: 480px) {
+  .overlay {
+    padding-left: 20px;
+  }
+
+  .title {
+    font-size: 2.5rem;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+    max-width: 300px;
+    padding-left: 10px;
+  }
+}

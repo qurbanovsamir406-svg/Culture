@@ -1,0 +1,158 @@
+.cultural {
+  height: fit-content;
+  width: 100%;
+  margin-top: 40px;
+  border-top: 1px solid #f2f2f2;
+}
+
+.culturalText {
+  margin-top: 150px;
+  margin-left: 100px;
+  border-bottom: 1px solid #e9e9e9;
+  max-width: 900px;
+  padding-left: 30px;
+}
+
+.culturalTitle {
+  font-family: 'Roboto', sans-serif;
+  font-size: 64px;
+  font-weight: 300;
+}
+
+.culturalTitle2 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 64px;
+  color: #adadad;
+  font-weight: 300;
+}
+
+.culturalText2 {
+  font-family: 'Roboto', sans-serif;
+  font-size: 18px;
+  color: #adadad;
+  font-weight: 300;
+  max-width: 600px;
+  margin-top: 20px;
+  margin-bottom: 30px;
+}
+
+.sectionImg {
+  padding: 60px;
+  display: flex;
+  justify-content: center;
+}
+
+.gridImg {
+  columns: 4;
+  column-gap: 20px;
+  width: 1260px;
+  margin: 0 auto;
+}
+
+/* Card default style */
+.card {
+  display: inline-block;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  break-inside: avoid; /* Masonry üçün vacibdir */
+  margin-bottom: 20px;
+  /* IntersectionObserver inline style ilə idarə edəcək */
+}
+
+.card img {
+  width: 260px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.card img:hover {
+  transform: scale(1.1);
+}
+
+.Imgname {
+  font-size: 18px;
+  color: #494949;
+  font-weight: 300;
+  max-width: 600px;
+  margin-top: 30px;
+  margin-bottom: 10px;
+}
+
+.Imgart {
+  font-size: 18px;
+  color: #adadad;
+  font-weight: 300;
+  max-width: 600px;
+  margin-top: 10px;
+  margin-bottom: 30px;
+}
+
+/* Tablet (max-width: 768px) */
+@media (max-width: 768px) {
+  .culturalText {
+    margin-top: 80px;
+    margin-left: 20px;
+    padding-left: 15px;
+    max-width: 95%;
+  }
+  
+  .culturalTitle,
+  .culturalTitle2 {
+    font-size: 36px;
+  }
+  
+  .culturalText2 {
+    font-size: 15px;
+  }
+  
+  .gridImg {
+    columns: 2;
+    width: 95%;
+    column-gap: 15px;
+  }
+  
+  .card img {
+    width: 100%;
+  }
+  
+  .sectionImg {
+    padding: 30px;
+  }
+}
+
+/* Mobil (max-width: 480px) */
+@media (max-width: 480px) {
+  .culturalText {
+    margin-top: 60px;
+    margin-left: 10px;
+    padding-left: 10px;
+    max-width: 100%;
+  }
+  
+  .culturalTitle,
+  .culturalTitle2 {
+    font-size: 28px;
+  }
+  
+  .culturalText2 {
+    font-size: 14px;
+    margin-top: 10px;
+    margin-bottom: 15px;
+  }
+  
+  .gridImg {
+    columns: 1;
+    width: 100%;
+    column-gap: 0;
+  }
+  
+  .card img {
+    width: 100%;
+    height: auto;
+  }
+  
+  .sectionImg {
+    padding: 20px;
+  }
+}

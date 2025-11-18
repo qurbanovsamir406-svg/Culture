@@ -1,0 +1,238 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 24px;
+  background-color: rgba(255,255,255,0.12);
+  backdrop-filter: blur(5px);
+  width: 100%;
+  position: relative;
+  z-index: 200;
+}
+
+/* logo */
+.link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
+}
+.logo { width: 48px; }
+.logoText { font-size: 14px; font-weight:600; }
+
+/* navbar desktop */
+.navbar {
+  display: flex;
+  justify-content: center;
+  flex: 1;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+.navbar ul { display:flex; gap:24px; list-style:none; margin:0; padding:0; }
+.navbar a { color: #fff; text-decoration:none; font-weight:500; }
+.navbar a:hover { color:#b1b1b1; }
+
+/* right section */
+.rightSection { 
+  display:flex; 
+  align-items:center; 
+  gap:10px;
+} 
+
+.login{ 
+  border: 1px solid white; 
+  border-radius: 5px; 
+  padding: 5px 10px; 
+} 
+
+.logbtn{ 
+  background: transparent; 
+  border: none; 
+  color: white; 
+  cursor: pointer; 
+  display: flex; 
+  align-items: center;
+  gap: 5px; } 
+  
+.logbtn img { 
+  transition: transform 0.3s ease; 
+} 
+.logbtn:hover { 
+  transform: translateY(-2px); 
+} 
+.logbtn:hover img { 
+  transform: translateX(5px); 
+} 
+.langaz{ 
+  background-color: transparent; 
+  border: none; 
+  color: white; 
+  cursor: pointer; 
+  display: flex; 
+  align-items: center; 
+  gap: 5px; 
+} 
+.langen{ 
+  background-color: transparent; 
+  border: none; 
+  color: white; 
+  cursor: pointer; 
+  display: flex; 
+  align-items: center; 
+  gap: 5px; 
+} 
+.rightSection { 
+  display: flex; 
+  align-items: center; 
+  gap: 10px;
+} 
+.langSwitch { 
+  position: relative; 
+} 
+.langDropdown { 
+  position: absolute; 
+  top: 100%; 
+  left: 0; 
+  background: rgb(205, 205, 205); 
+  border: 1px solid #ccc; 
+  list-style: none; 
+  padding: 0; 
+  margin: 0; 
+  min-width: 30px; 
+  z-index: 10; 
+  border-radius: 3px;
+ } 
+ .langDropdown li { 
+  padding: 5px 5px; 
+  cursor: pointer;
+  font-size: 12px; 
+} 
+.langDropdown li:hover { 
+  background: #ffffff; 
+} 
+.langBtn { 
+  background: transparent;
+  border: none; 
+  color: white; 
+  font-size: 14px; 
+  cursor: pointer; 
+  padding: 5px 10px; 
+  border-right: 1px solid white; 
+  transition: 0.3s; 
+  display: flex; 
+  align-items: center; 
+  gap: 5px;
+} 
+.langBtn:hover { 
+  color: #b1b1b1; 
+  transition: 0.3s;
+ }
+
+ /*Mobile languageand login*/
+ .mobileRightSection {
+  position: absolute;
+  top: 8px;         /* yuxarıdan məsafə */
+  right: 8px;       /* sağdan məsafə */
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0,0,0,0.3); /* istəsən şəffaflıq */
+  padding: 4px;
+  border-radius: 5px;
+  z-index: 150;       /* navbar-dan üstün olsun */
+}
+
+.mobileRightSection .langBtn {
+  font-size: 12px;
+  padding: 2px 4px;
+}
+
+.mobileRightSection .logbtn {
+  font-size: 12px;
+}
+.mobileRightSection .login {
+  border: 1px solid white;
+  border-radius: 5px;
+  padding: 2px 4px;
+}
+.mobileRightSection .langIcon {
+  width: 16px;
+  height: 16px;
+}
+/* hamburger (hidden on desktop) */
+.hamburger {
+  display: none; /* shown by media query */
+  background: transparent;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+  z-index: 300; /* above nav */
+}
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2.5px;
+  background: #fff;
+  margin: 4px 0;
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+/* .open class toggles X look — note this is a second class on the button */
+.open span:nth-child(1) { transform: rotate(45deg) translateY(6px); }
+.open span:nth-child(2) { opacity: 0; transform: translateX(-10px); }
+.open span:nth-child(3) { transform: rotate(-45deg) translateY(-6px); }
+
+/* ========== MOBILE / TABLET BREAKPOINT ========== */
+/* show hamburger and collapse navbar */
+@media (max-width: 768px) {
+  .hamburger { display: block; }
+
+  /* hide right section on mobile */
+  .rightSection { display: none; }
+
+  /* make navbar absolute and hidden by default (moved up) */
+  .navbar {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    width: 100%;
+    background: rgba(10,10,10,0.96);
+    transform: translateY(-110%);
+    opacity: 0;
+    pointer-events: none;
+    padding: 10px 0;
+  }
+
+  /* list becomes column */
+  .navbar ul {
+    flex-direction: column;
+    gap: 14px;
+    align-items:center;
+  }
+
+  /* when activeMenu class is added — show it */
+  .activeMenu {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* small phones */
+/* MOBILE */
+@media (max-width: 480px) {
+  .rightSection {
+    display: none; /* Mobil üçün gizlət */
+  }
+
+  .mobileRightSection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+  }
+}

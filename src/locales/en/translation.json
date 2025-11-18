@@ -1,0 +1,9 @@
+{ "welcome": "Welcome",
+ "login": "Login", 
+ "home": "Home",
+ "events": "Events",
+ "announcements": "Announcements",
+ "gallery": "Gallery",
+ "media": "Media",
+ "contactus": "Contactus"
+}

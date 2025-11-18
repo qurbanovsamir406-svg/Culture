@@ -1,0 +1,282 @@
+.gallerySection {
+  width: 100%;
+  padding: 100px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: white;
+}
+
+.galleryHeader {
+  display: flex;
+  justify-content: space-between;
+  width: 80%;
+  align-items: flex-end;
+  margin-bottom: 40px;
+}
+
+.galleryHeader h2 {
+  font-weight: 300;
+  font-family: 'Roboto', sans-serif;
+  font-size: 64px;
+  color: #161616;
+}
+
+.span {
+  color: #adadad;
+  font-weight: 300;
+  font-family: 'Roboto', sans-serif;
+  font-size: 64px;
+}
+
+.filters {
+  display: flex;
+  gap: 20px;
+  border-bottom: #e2e2e2 solid 2px;
+}
+
+.filters button {
+  position: relative;
+  background: none;
+  border: none;
+  color: #555;
+  font-size: 20px;
+  cursor: pointer;
+  padding-bottom: 15px;
+  transition: color 0.3s ease;
+}
+
+.filters button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: transparent;
+  transition: background-color 0.3s ease;
+}
+
+.filters button:hover::after,
+.filters button.active::after {
+  background-color: black;
+}
+
+.filters button:hover {
+  color: black;
+}
+
+.active {
+  color: black;
+  border-bottom: 1px solid black;
+}
+
+.mosaic {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.topRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.smallColumn, .largeColumn, .fullWidthColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow: hidden;
+}
+
+/* Scroll animasiya üçün başlanğıc vəziyyət */
+.galleryImg {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.galleryImg.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hover effekti sadəcə şəkilə təsir etsin */
+.galleryImg:hover {
+  z-index: 5;
+}
+.galleryImg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  transition: transform 0.2s ease;
+  z-index: -1;
+}
+
+.galleryImg:hover::after {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+}
+
+.galleryImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease, filter 0.3s ease, box-shadow 0.15s ease;
+}
+.galleryImg:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Şəkillər üçün ölçü və hover */
+.small, .large, .fullWidth {
+  display: block;
+  object-fit: cover;
+  width: 100%;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.small {
+  width: 290px;
+  height: 240px;
+}
+
+.large {
+  width: 290px;
+  height: 500px; /* calc(250px*2) */
+}
+
+.fullWidth {
+  width: 600px; /* 290+20+290 */
+  height: 240px;
+  margin-top: 20px;
+}
+
+.small { width: 290px; height: 240px; object-fit: cover; }
+.large { width: 290px; height: 500px; object-fit: cover; }
+.fullWidth { width: 600px; height: 240px; margin-top: 20px; object-fit: cover; }
+
+
+@media (max-width: 768px) {
+  .gallerySection {
+    padding: 60px 0;
+  }
+
+  .galleryHeader {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .galleryHeader h2,
+  .span {
+    font-size: 40px;
+  }
+
+  .filters {
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .filters button {
+    font-size: 18px;
+    padding-bottom: 5px;
+  }
+  .mosaic {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr); /* hər sətrdə 2 şəkil */
+    gap: 16px;
+    width: 90%;
+    margin: 0 auto;
+  }
+
+  /* Nested columns ignore edilir */
+  .column,
+  .topRow,
+  .smallColumn,
+  .largeColumn,
+  .fullWidthColumn {
+    display: contents;
+  }
+
+  .small,
+  .large,
+  .fullWidth {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+    margin-top: 0;
+  }
+}
+
+/* Mobil (≤480px) */
+@media (max-width: 480px) {
+    .galleryHeader h2,
+  .span {
+    font-size: 40px;
+  }
+
+  .filters {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    border-bottom: 1px solid #e2e2e2;
+    padding-bottom: 4px;
+  }
+
+  .filters button {
+    font-size: 16px;
+    padding-bottom: 4px;
+  }
+
+  .filters button::after {
+    bottom: 0;
+    height: 2px;
+  }
+
+  .mosaic {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr); /* mobil üçün də 2 sütun */
+    gap: 12px;
+    width: 95%;
+    margin: 0 auto;
+  }
+
+  .column,
+  .topRow,
+  .smallColumn,
+  .largeColumn,
+  .fullWidthColumn {
+    display: contents;
+  }
+
+  .small,
+  .large,
+  .fullWidth {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+}
+
+/* Hover effekti */
+.small:hover,
+.large:hover,
+.fullWidth:hover {
+  transform: scale(1.05);
+}

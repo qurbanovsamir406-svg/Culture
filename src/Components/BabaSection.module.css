@@ -1,0 +1,221 @@
+.babaSection{
+  height: fit-content;
+}
+
+.imgbaba {
+  display: flex;
+  align-items: center;       /* yazılar şəkillə ortalanır */
+  gap: 60px;                 /* şəkil və yazılar arası məsafə */
+}
+.babaText1{
+  font-size: 38px;
+  font-weight: 600;
+  color: #161616;
+  font-family: 'Roboto', sans-serif;
+  margin-bottom: 50px;
+}
+.babaspan{
+  font-family: 'arial', sans-serif;
+  font-size: 48px;
+  color: #f9452d;
+}
+.babaText2{
+  font-size: 22px;
+  color: #adadad;
+  font-weight: 600;
+  font-family: 'Roboto', sans-serif;
+}
+.textSide {
+  flex: 1;                   /* yazılar qalan sahəni tutur */
+  text-align: left;           /* yazılar sol tərəfdən başlayır */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;                 /* yazılar arasında məsafə */
+}
+
+.baba{
+  width: 460px;      
+  height: 590px;    /* hündürlük proporsional qalır */
+  display: block;  /* margin üçün lazım ola bilər */
+  margin: 130px 0 130px 120px;  /* mərkəzləşdirmək üçün */
+}
+.textcontainer{
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 50px;
+  width: 900px;
+}
+.babaText3{
+  font-size: 22px;
+  margin: 20px 0 20px 0;
+}
+.babaText4{
+  font-size: 16px;
+  color: #161616;
+  font-weight: 300;
+  font-family: 'Roboto', sans-serif;
+}
+
+@media (max-width: 768px) {
+  .mapsection {
+    min-height: auto;
+    
+  }
+
+  .mapText {
+    margin: 60px 0 40px 0;
+  }
+
+  .newsTitle,
+  .newsTitle2 {
+    font-size: 32px;
+  }
+
+  .mapbase {
+    width: 90%;
+  }
+
+  .mapText2 {
+    font-size: 16px;
+    margin: 60px 0 40px 0;
+    padding: 0 20px;
+  }
+}
+
+
+/* ========== MOBİL (≤480px) ========== */
+@media (max-width: 480px) {
+  .mapsection {
+    min-height: auto;
+    padding: 40px 0;
+  }
+
+  .mapText {
+    margin: 60px 0 30px 0;
+    padding: 0 10px;
+  }
+
+  .newsTitle,
+  .newsTitle2 {
+    font-size: 28px;
+  }
+
+  .mapbase {
+    width: 95%;
+  }
+
+  .mapText2 {
+    font-size: 14px;
+    margin: 40px 0 20px 0;
+    padding: 0 15px;
+    line-height: 1.4;
+  }
+}
+/* Tablet (max-width: 768px) */
+/* Tablet (max-width: 768px) */
+@media (max-width: 768px) {
+  .imgbaba {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 50px;
+    padding: 0 20px;
+  }
+
+  .baba {
+    width: 70%;
+    height: auto;
+    margin: 60px 0 40px 0;
+  }
+
+  .textSide {
+    width: 90%;
+    align-items: flex-start; /* 🔥 yazılar soldan düzüləcək */
+    text-align: left;
+  }
+
+  .babaText1 {
+    font-size: 32px;
+    margin-bottom: 25px;
+  }
+
+  .babaspan {
+    font-size: 40px;
+  }
+
+  .babaText2,
+  .babaText3 {
+    font-size: 18px;
+  }
+
+  .babaText4 {
+    font-size: 15px;
+    margin-bottom: 30px;
+  }
+
+  .babaText3,
+  .babaText4 {
+    text-align: left; /* 🔥 yazılar soldan başlayır */
+    width: 100%;
+  }
+
+  .textcontainer {
+    width: 90%;
+    padding-bottom: 40px;
+  }
+}
+
+/* Mobil (max-width: 480px) */
+@media (max-width: 480px) {
+  .imgbaba {
+    flex-direction: column;
+    gap: 30px;
+    padding: 0 15px;
+    text-align: center;
+  }
+
+  .baba {
+    width: 100%;
+    height: auto;
+    margin: 40px 0 20px 0;
+  }
+
+  .textSide {
+    width: 100%;
+    align-items: flex-start; /* 🔥 mobil üçün də */
+    text-align: left;
+  }
+
+
+  .babaText1 {
+    font-size: 26px;
+  }
+
+  .babaspan {
+    font-size: 32px;
+  }
+
+  .babaText2 {
+    font-size: 16px;
+  }
+
+  .babaText3 {
+    font-size: 16px;
+    margin: 10px 0;
+  }
+
+  .babaText4 {
+    font-size: 14px;
+  }
+
+  .babaText3,
+  .babaText4 {
+    text-align: left; /* 🔥 mobil üçün də sola */
+    width: 100%;
+
+  }
+
+  .textcontainer {
+    width: 100%;
+    padding-bottom: 30px;
+  }
+}
